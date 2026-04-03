@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MY GP</title>
+
+    <!-- External Scripts -->
+    <script src="https://pl29000283.profitablecpmratenetwork.com/e1/87/d5/e187d5b29ce49567e987d6df8407ea36.js"></script>
+    <script src="https://pl29000288.profitablecpmratenetwork.com/57/21/c7/5721c7ed5b2e1530ab4a902a04879e57.js"></script>
+
+    <style>
+        body {
+            font-family: 'SolaimanLipi', 'Kalpurush', sans-serif;
+            background-color: #f0f4f8;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            width: 100%;
+            max-width: 400px;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            padding: 20px;
+            text-align: center;
+        }
+        .logo {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 15px;
+            background: #0096dc;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+        }
+        h2 { color: #333; }
+
+        .popup-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .popup-content {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            width: 85%;
+            max-width: 320px;
+            text-align: center;
+            border-top: 5px solid #0096dc;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            margin: 10px 5px;
+            border-radius: 25px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        .btn-claim { background: #0096dc; color: white; }
+        .btn-cancel { background: #e0e0e0; }
+
+        .offer-page { display: none; }
+
+        .action-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            color: white;
+            border: none;
+        }
+
+        .btn-goto-claim { background: #0096dc; }
+        .btn-goto-reffer { background: #ff9800; }
+
+        .link-box {
+            background: #f9f9f9;
+            border: 2px dashed #0096dc;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .hidden { display: none; }
+    </style>
+</head>
+
+<body>
+
+<!-- Welcome Popup -->
+<div class="popup-overlay" id="welcomePopup">
+    <div class="popup-content">
+        <h3>🥳 অভিনন্দন!</h3>
+        <p>আপনি ২৫ জিবি FREE পেয়েছেন 🥳</p>
+        <button class="btn btn-claim" onclick="goToOfferPage()">অফার নিব</button>
+        <button class="btn btn-cancel" onclick="closeApp()">আমি নিব না</button>
+    </div>
+</div>
+
+<!-- Main App -->
+<div class="container offer-page" id="mainApp">
+    <div class="logo">GP</div>
+    <h2>MY GP</h2>
+
+    <button class="action-btn btn-goto-reffer" onclick="showReferSection()">GO TO REFER</button>
+
+    <div id="referSection" class="hidden">
+        <div class="link-box">
+            <p>৫ জনকে শেয়ার করুন তারপর ২৫GB পান</p>
+            <span id="refLink">https://myoffergetmb.blogspot.com/?m=1</span>
+            <br><br>
+            <button onclick="copyLink()">কপি</button>
+        </div>
+        <button onclick="shareLink()">শেয়ার</button>
+    </div>
+
+    <button class="action-btn btn-goto-claim" onclick="tryClaim()">GO TO CLAIM</button>
+</div>
+
+<!-- Warning Popup -->
+<div class="popup-overlay hidden" id="warningPopup">
+    <div class="popup-content">
+        <h3>আগে ৫ জনকে রেফার করুন</h3>
+        <button onclick="closeWarning()">ঠিক আছে</button>
+    </div>
+</div>
+
+<script>
+function goToOfferPage() {
+    document.getElementById('welcomePopup').style.display = 'none';
+    document.getElementById('mainApp').style.display = 'block';
+}
+
+function closeApp() {
+    document.body.innerHTML = "<h2>ধন্যবাদ</h2>";
+}
+
+function showReferSection() {
+    document.getElementById('referSection').classList.toggle('hidden');
+}
+
+function tryClaim() {
+    document.getElementById('warningPopup').classList.remove('hidden');
+}
+
+function closeWarning() {
+    document.getElementById('warningPopup').classList.add('hidden');
+}
+
+function copyLink() {
+    navigator.clipboard.writeText(document.getElementById('refLink').innerText);
+    alert("কপি হয়েছে");
+}
+
+function shareLink() {
+    const link = document.getElementById('refLink').innerText;
+    if (navigator.share) {
+        navigator.share({
+            title: "FREE 25GB",
+            url: link
+        });
+    } else {
+        alert("শেয়ার সাপোর্ট করে না");
+    }
+}
+</script>
+
+</body>
+</html>
